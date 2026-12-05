@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Apex">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#070a14">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  html,body{margin:0;height:100%;background:#070a14;overflow:hidden}
+  iframe{border:0;display:block;width:100%;height:100%;height:100dvh}
+</style>
+</head>
+<body>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbzou6trZKmVVVvtPqNrqsx4ngNkKFvcyMd12wSxvQ3ko-03xomRMJMhHlrE9qh_tYg/exec"
+        allow="clipboard-write; fullscreen; autoplay"></iframe>
+<script>
+// يحفظ كود الدخول هنا (على صفحة Apex نفسها) علشان العميل ميكتبهوش كل مرة
+window.addEventListener('message', function (e) {
+  if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
+  var d = e.data || {};
+  if (d.apex === 'get') {
+    var v = null; try { v = localStorage.getItem('apex_code'); } catch (x) {}
+    e.source.postMessage({ apex: 'code', v: v }, e.origin);
+  } else if (d.apex === 'set') {
+    try { d.v == null ? localStorage.removeItem('apex_code') : localStorage.setItem('apex_code', d.v); } catch (x) {}
+  }
+});
+</script>
+</body>
+</html>
