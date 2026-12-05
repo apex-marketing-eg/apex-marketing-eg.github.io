@@ -100,9 +100,10 @@ textarea{resize:none;min-height:46px}
 <div id="login">
   <img src="logo.png?v=1" alt="Apex">
   <p>أهلًا بيك في Apex<br>اكتب الكود اللي وصلك علشان تدخل على ملفاتك</p>
-  <input id="codeIn" inputmode="text" autocomplete="off" placeholder="••••••">
+  <input id="codeIn" type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="••••••">
   <button class="btn" onclick="doLogin()">دخول</button>
   <div class="err" id="loginErr"></div>
+  <p style="font-size:11px;opacity:.45">v6</p>
 </div>
 
 <!-- لوحة الأدمن -->
@@ -158,9 +159,10 @@ const API='https://script.google.com/macros/s/AKfycbzou6trZKmVVVvtPqNrqsx4ngNkKF
 async function call(fn,...args){
   $('loading').classList.remove('hidden');
   try{
-    let r;
-    try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})})}
-    catch(e){throw new Error('مفيش اتصال بالإنترنت، جرّب تاني')}
+    let r;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),fn==='uploadFile'?300000:45000);
+    try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args}),signal:ac.signal})}
+    catch(e){throw new Error(e.name==='AbortError'?'الاتصال اتأخر، جرّب تاني':'مفيش اتصال بالإنترنت، جرّب تاني')}
+    finally{clearTimeout(tm)}
     const j=await r.json().catch(()=>{throw new Error('حصلت مشكلة، جرّب تاني')});
     if(!j.ok)throw new Error(j.error);
     return j.data;
