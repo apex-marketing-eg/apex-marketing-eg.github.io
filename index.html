@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Apex</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,26 +13,334 @@
 <link rel="apple-touch-icon-precomposed" sizes="180x180" href="https://apex-marketing-eg.github.io/apple-touch-icon-precomposed.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="https://apex-marketing-eg.github.io/icon-192.png?v=2">
 <link rel="manifest" href="https://apex-marketing-eg.github.io/manifest.json?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#070a14;overflow:hidden}
-  iframe{border:0;display:block;width:100%;height:100%;height:100dvh}
+:root{--bg:#070a14;--card:#10162a;--card2:#161e38;--line:#232c4d;--txt:#eef1ff;--mut:#8b94b8;--acc:#2f4bff;--acc2:#5a73ff;--ok:#1fbf75;--warn:#ffb020}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,sans-serif;font-size:15px;min-height:100%}
+button,input,textarea,select{font-family:inherit;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 110px}
+.hidden{display:none!important}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-weight:700;cursor:pointer;width:100%}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.ok{background:var(--ok)}.btn.warn{background:var(--warn);color:#1a1200}
+.btn.sm{width:auto;padding:9px 14px;font-size:14px;border-radius:11px}
+input,textarea,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:13px 14px;outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:none;min-height:46px}
+/* login */
+#login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:380px;margin:0 auto;padding:24px}
+#login img{width:190px;margin:0 auto 10px;display:block}
+#login p{color:var(--mut);text-align:center}
+#login input{text-align:center;font-size:22px;letter-spacing:4px}
+.err{color:#ff6b7d;text-align:center;min-height:20px;font-size:14px}
+/* header */
+.top{display:flex;align-items:center;gap:12px;padding:6px 0 16px}
+.top img{height:34px}
+.top .t{flex:1}
+.top h1{font-size:19px;font-weight:800;line-height:1.3}
+.top small{color:var(--mut)}
+.icon{background:var(--card2);border:1px solid var(--line);color:var(--txt);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font-size:18px;flex:none}
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 15px;cursor:pointer;font-weight:600;font-size:14px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab b{font-weight:800;opacity:.75;margin-right:4px}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.f{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+.f .th{aspect-ratio:1/1;background:#0c1122 center/cover no-repeat;position:relative;display:grid;place-items:center;font-size:34px}
+.f .th .pl{position:absolute;inset:auto auto 8px 8px;background:#000a;border-radius:8px;padding:2px 8px;font-size:12px}
+.f .nm{padding:9px 10px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f .st{padding:0 10px 9px;font-size:12px;color:var(--mut)}
+.badge{display:inline-block;border-radius:7px;padding:1px 7px;font-size:11px;font-weight:700}
+.b-ok{background:#1fbf7526;color:var(--ok)}.b-ch{background:#ffb02026;color:var(--warn)}
+.empty{color:var(--mut);text-align:center;padding:50px 10px;line-height:1.9}
+/* clients list */
+.cl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer;margin-bottom:10px}
+.av{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--acc),#0b1a8f);display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.cl .t{flex:1;min-width:0}
+.cl h3{font-size:16px}
+.cl p{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc2);flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;display:grid;gap:10px}
+.card h2{font-size:16px}
+.code{font-size:26px;font-weight:800;letter-spacing:5px;text-align:center;background:var(--card2);border-radius:12px;padding:10px}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:9px 13px;border-radius:16px;line-height:1.6;font-size:14px;word-wrap:break-word}
+.msg .tx{white-space:pre-wrap}
+.msg.me{align-self:flex-start;background:var(--acc);border-bottom-right-radius:5px}
+.msg.them{align-self:flex-end;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg .meta{display:block;font-size:11px;opacity:.7;margin-top:3px}
+.msg .ref{display:block;font-size:12px;font-weight:700;opacity:.9;margin-bottom:2px;cursor:pointer}
+.composer{position:fixed;bottom:0;left:0;right:0;background:#070a14ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.composer .in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+.composer .btn{width:auto}
+.fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:20px;background:var(--acc);color:#fff;border:0;border-radius:18px;padding:14px 20px;font-weight:800;box-shadow:0 10px 30px #2f4bff66;cursor:pointer;font-size:15px}
+/* sheet */
+.sheet{position:fixed;inset:0;background:#000c;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{background:var(--bg);border:1px solid var(--line);border-bottom:0;width:100%;max-width:720px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sheet .hd h2{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv{width:100%;aspect-ratio:9/12;max-height:62vh;border:0;border-radius:14px;background:#000}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.loading{position:fixed;inset:0;background:#070a14b0;z-index:50;display:grid;place-items:center}
+.spin{width:44px;height:44px;border:4px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 18px;border-radius:12px;z-index:60;font-weight:600}
+.sec{color:var(--mut);font-size:13px;font-weight:700;margin:18px 0 8px}
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/macros/s/AKfycbzou6trZKmVVVvtPqNrqsx4ngNkKFvcyMd12wSxvQ3ko-03xomRMJMhHlrE9qh_tYg/exec"
-        allow="clipboard-write; fullscreen; autoplay"></iframe>
+
+<div id="login">
+  <img src="logo.png?v=1" alt="Apex">
+  <p>أهلًا بيك في Apex<br>اكتب الكود اللي وصلك علشان تدخل على ملفاتك</p>
+  <input id="codeIn" inputmode="text" autocomplete="off" placeholder="••••••">
+  <button class="btn" onclick="doLogin()">دخول</button>
+  <div class="err" id="loginErr"></div>
+</div>
+
+<!-- لوحة الأدمن -->
+<div id="admin" class="wrap hidden">
+  <div class="top">
+    <img src="logo.png?v=1" alt="">
+    <div class="t"><h1>العملاء</h1><small id="adminCount"></small></div>
+    <div class="icon" onclick="refreshClients()" title="تحديث">⟳</div>
+    <div class="icon" onclick="logout()" title="خروج">⎋</div>
+  </div>
+  <input id="search" placeholder="🔍  دوّر على عميل" oninput="renderClients()" style="margin-bottom:12px">
+  <div id="clientList"></div>
+  <button class="fab" onclick="openNewClient()">＋ عميل جديد</button>
+</div>
+
+<!-- صفحة العميل -->
+<div id="client" class="wrap hidden">
+  <div class="top">
+    <div class="icon hidden" id="backBtn" onclick="showAdmin()">→</div>
+    <img src="logo.png?v=1" alt="" id="clientLogo">
+    <div class="t"><h1 id="cName"></h1><small id="cSub"></small></div>
+    <div class="icon" onclick="reloadClient()" title="تحديث">⟳</div>
+    <div class="icon" id="outBtn" onclick="logout()" title="خروج">⎋</div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="pane"></div>
+</div>
+
+<div id="composer" class="composer hidden">
+  <div class="in">
+    <button class="icon" onclick="pickFile()" title="رفع ملف">📎</button>
+    <textarea id="msgIn" rows="1" placeholder="اكتب ملاحظة…" oninput="autoGrow(this)"></textarea>
+    <button class="btn sm" onclick="sendNote()">إرسال</button>
+  </div>
+</div>
+<button id="uploadFab" class="fab hidden" onclick="pickFile()">⬆ رفع ملف</button>
+<input type="file" id="fileIn" class="hidden" multiple onchange="uploadPicked(this)">
+
+<div id="sheet" class="sheet hidden" onclick="if(event.target===this)closeSheet()"><div class="box" id="sheetBox"></div></div>
+<div id="loading" class="loading hidden"><div class="spin"></div></div>
+
 <script>
-// يحفظ كود الدخول هنا (على صفحة Apex نفسها) علشان العميل ميكتبهوش كل مرة
-window.addEventListener('message', function (e) {
-  if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
-  var d = e.data || {};
-  if (d.apex === 'get') {
-    var v = null; try { v = localStorage.getItem('apex_code'); } catch (x) {}
-    e.source.postMessage({ apex: 'code', v: v }, e.origin);
-  } else if (d.apex === 'set') {
-    try { d.v == null ? localStorage.removeItem('apex_code') : localStorage.setItem('apex_code', d.v); } catch (x) {}
+const TABS=[['videos','🎬 فيديوهات'],['designs','🎨 تصميمات'],['scripts','📝 سكريبتات'],['uploads','📥 من العميل'],['notes','💬 الملاحظات']];
+const MAX_MB=30;
+let S={code:'',role:'',clients:[],url:'',data:null,clientId:'',tab:'videos'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function store(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+// الصفحة دي بتكلّم Google Apps Script مباشرة (من غير iframe) علشان تشتغل على الآيفون
+const API='https://script.google.com/macros/s/AKfycbzou6trZKmVVVvtPqNrqsx4ngNkKFvcyMd12wSxvQ3ko-03xomRMJMhHlrE9qh_tYg/exec';
+async function call(fn,...args){
+  $('loading').classList.remove('hidden');
+  try{
+    let r;
+    try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})})}
+    catch(e){throw new Error('مفيش اتصال بالإنترنت، جرّب تاني')}
+    const j=await r.json().catch(()=>{throw new Error('حصلت مشكلة، جرّب تاني')});
+    if(!j.ok)throw new Error(j.error);
+    return j.data;
+  }finally{$('loading').classList.add('hidden')}
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function errMsg(e){return (e&&e.message||String(e)).replace(/^.*Error:\s*/,'')}
+function when(ts){const d=new Date(ts),n=new Date();const t=d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
+  return d.toDateString()===n.toDateString()?t:d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' · '+t}
+function sizeTxt(b){if(!b)return'';const m=b/1048576;return m>=1?m.toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+function autoGrow(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,130)+'px'}
+
+/* ---- login ---- */
+async function doLogin(saved){
+  const code=(saved||$('codeIn').value).trim(); if(!code)return;
+  $('loginErr').textContent='';
+  try{
+    const r=await call('login',code);
+    S.code=code;S.role=r.role;store('apex_code',code);
+    $('login').classList.add('hidden');
+    if(r.role==='admin'){S.clients=r.clients;S.url=r.url;showAdmin()}
+    else{S.data=r.data;S.clientId=r.data.client.id;showClient()}
+  }catch(e){store('apex_code',null);$('login').classList.remove('hidden');$('loginErr').textContent=errMsg(e)}
+}
+function logout(){
+  store('apex_code',null);closeSheet();
+  S={code:'',role:'',clients:[],url:'',data:null,clientId:'',tab:'videos'};
+  ['admin','client','composer','uploadFab'].forEach(id=>$(id).classList.add('hidden'));
+  $('codeIn').value='';$('loginErr').textContent='';$('login').classList.remove('hidden');window.scrollTo(0,0)
+}
+$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+
+/* ---- admin ---- */
+function showAdmin(){
+  $('client').classList.add('hidden');$('composer').classList.add('hidden');$('uploadFab').classList.add('hidden');
+  $('admin').classList.remove('hidden');renderClients();window.scrollTo(0,0)
+}
+function renderClients(){
+  const q=$('search').value.trim();
+  const list=S.clients.filter(c=>!q||c.name.indexOf(q)>-1);
+  $('adminCount').textContent=S.clients.length+' عميل';
+  $('clientList').innerHTML=list.length?list.map(c=>`
+    <div class="cl" onclick="openClient('${c.id}')">
+      <div class="av">${esc(c.name.trim().charAt(0))}</div>
+      <div class="t"><h3>${esc(c.name)}</h3><p>${c.lastText?(c.lastByClient?'العميل: ':'إنت: ')+esc(c.lastText):'لسه مفيش حاجة'}</p></div>
+      ${c.lastByClient?'<div class="dot"></div>':''}
+    </div>`).join(''):'<div class="empty">مفيش عملاء لسه<br>دوس على <b>＋ عميل جديد</b> تحت</div>';
+}
+async function refreshClients(){try{S.clients=await call('getClients',S.code);renderClients()}catch(e){toast(errMsg(e))}}
+function openNewClient(){
+  sheet(`<div class="hd"><h2>عميل جديد</h2><div class="icon" onclick="closeSheet()">✕</div></div>
+    <div class="card" style="border:0;padding:0;background:none">
+      <input id="ncName" placeholder="اسم العميل (مثلًا: د. أحمد – عيادة الأسنان)">
+      <input id="ncEmail" type="email" inputmode="email" placeholder="إيميل العميل (اختياري — للإشعارات)">
+      <button class="btn" onclick="createClient()">إنشاء</button>
+    </div>`)
+}
+async function createClient(){
+  const name=$('ncName').value.trim(),email=$('ncEmail').value.trim();
+  if(!name)return toast('اكتب اسم العميل');
+  try{
+    S.clients=await call('createClient',S.code,name,email);renderClients();
+    const c=S.clients.find(x=>x.name===name)||S.clients[S.clients.length-1];
+    showCode(c)
+  }catch(e){toast(errMsg(e))}
+}
+function inviteText(c){return `أهلًا ${c.name} 👋\nده تطبيق Apex Marketing، هتلاقي فيه كل الفيديوهات والتصميمات بتاعتك وتقدر تبعتلنا ملاحظاتك.\n\nالرابط: https://apex-marketing-eg.github.io/\nكود الدخول: ${c.code}\n\n(افتح الرابط من الموبايل ← مشاركة ← "إضافة إلى الشاشة الرئيسية" علشان يبقى زي التطبيق)`}
+function showCode(c){
+  sheet(`<div class="hd"><h2>${esc(c.name)}</h2><div class="icon" onclick="closeSheet()">✕</div></div>
+    <div class="card"><p style="color:var(--mut)">كود دخول العميل</p><div class="code">${esc(c.code)}</div>
+    <button class="btn ok" onclick="shareInvite('${c.id}')">ابعت الدعوة على واتساب</button>
+    <button class="btn ghost" onclick="copyInvite('${c.id}')">نسخ الرسالة</button>
+    <button class="btn ghost" onclick="closeSheet();openClient('${c.id}')">افتح ملف العميل</button></div>`)
+}
+function shareInvite(id){const c=S.clients.find(x=>x.id===id);window.open('https://wa.me/?text='+encodeURIComponent(inviteText(c)),'_blank')}
+function copyInvite(id){const c=S.clients.find(x=>x.id===id);const t=inviteText(c);
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('اتنسخت ✓')).catch(()=>{prompt('انسخ الرسالة:',t)})}
+async function openClient(id){
+  try{S.data=await call('getClient',S.code,id);S.clientId=id;S.tab='videos';showClient()}catch(e){toast(errMsg(e))}
+}
+
+/* ---- client page ---- */
+function isAdmin(){return S.role==='admin'}
+function showClient(){
+  $('admin').classList.add('hidden');$('client').classList.remove('hidden');
+  $('backBtn').classList.toggle('hidden',!isAdmin());$('clientLogo').classList.toggle('hidden',isAdmin());
+  $('outBtn').classList.toggle('hidden',isAdmin());
+  $('cName').textContent=S.data.client.name;
+  $('cSub').innerHTML=isAdmin()?`<a href="#" onclick="showCode(S.clients.find(x=>x.id==='${S.clientId}'));return false" style="color:var(--acc2)">كود الدخول / الدعوة</a>`:'Apex Marketing';
+  renderClient();window.scrollTo(0,0)
+}
+async function reloadClient(){try{S.data=await call('getClient',S.code,S.clientId);renderClient()}catch(e){toast(errMsg(e))}}
+function statusOf(fileId){
+  const n=S.data.notes.filter(x=>x.fileId===fileId&&(x.type==='approve'||x.type==='change'));
+  return n.length?n[n.length-1].type:''
+}
+function renderClient(){
+  const f=S.data.files;
+  $('tabs').innerHTML=TABS.map(([k,l])=>{const n=k==='notes'?S.data.notes.length:f[k].length;
+    return `<div class="tab ${S.tab===k?'on':''}" onclick="S.tab='${k}';renderClient()">${l} <b>${n}</b></div>`}).join('');
+  const notes=S.tab==='notes';
+  $('composer').classList.toggle('hidden',!notes);
+  $('uploadFab').classList.toggle('hidden',notes||!canUploadHere());
+  if(notes)return renderNotes();
+  const list=f[S.tab];
+  if(!list.length){
+    const hint=S.tab==='uploads'?(isAdmin()?'العميل لسه مرفعش حاجة':'ارفع هنا أي حاجة عايز تبعتهالنا<br>(صور، لوجو، فيديو، ملف…)')
+      :(isAdmin()?'ارفع من الزرار تحت، أو حط الملفات في فولدر العميل على Google Drive':'لسه مفيش ملفات هنا');
+    $('pane').innerHTML=`<div class="empty">${hint}</div>`;return
   }
-});
+  $('pane').innerHTML='<div class="grid">'+list.map(x=>{
+    const st=statusOf(x.id);
+    const ico={video:'🎬',image:'🖼',pdf:'📄',doc:'📝',file:'📁'}[x.kind];
+    const bg=(x.kind==='video'||x.kind==='image'||x.kind==='pdf'||x.kind==='doc')?`style="background-image:url('${x.thumb}')"`:'';
+    return `<div class="f" onclick="openFile('${x.id}')"><div class="th" ${bg}>${bg?'':ico}${x.kind==='video'?'<span class="pl">▶</span>':''}</div>
+      <div class="nm">${esc(x.name)}</div><div class="st">${st==='approve'?'<span class="badge b-ok">تمت الموافقة</span>':st==='change'?'<span class="badge b-ch">محتاج تعديل</span>':when(x.updated)}</div></div>`
+  }).join('')+'</div>'
+}
+function canUploadHere(){return isAdmin()?S.tab!=='uploads':S.tab==='uploads'}
+function renderNotes(){
+  const n=S.data.notes;
+  if(!n.length){$('pane').innerHTML='<div class="empty">مفيش ملاحظات لسه<br>اكتب أي حاجة تحت وهتوصل على طول</div>';return}
+  const mine=a=>(a==='admin')===isAdmin();
+  const lab={approve:'✅ موافقة',change:'✏️ طلب تعديل',upload:'📎 رفع ملف'};
+  $('pane').innerHTML='<div class="chat">'+n.map(m=>`<div class="msg ${mine(m.author)?'me':'them'}">${m.fileName?`<span class="ref" onclick="openFile('${m.fileId}')">${lab[m.type]||'💬'} · ${esc(m.fileName)}</span>`:''}<span class="tx">${esc(m.text)}</span><span class="meta">${mine(m.author)?'إنت':(m.author==='admin'?'Apex':'العميل')} · ${when(m.at)}</span></div>`).join('')+'</div>';
+  setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),50)
+}
+async function sendNote(){
+  const t=$('msgIn').value.trim();if(!t)return;
+  try{S.data.notes=await call('addNote',S.code,S.clientId,t,'','','note');$('msgIn').value='';autoGrow($('msgIn'));renderClient()}catch(e){toast(errMsg(e))}
+}
+
+/* ---- file sheet ---- */
+function findFile(id){for(const k in S.data.files){const x=S.data.files[k].find(f=>f.id===id);if(x)return x}}
+function openFile(id){
+  const x=findFile(id);if(!x)return toast('الملف ده اتشال');
+  const ns=S.data.notes.filter(n=>n.fileId===id&&n.type!=='upload');
+  const st=statusOf(id);
+  const pv=(x.kind==='image')?`<img src="${x.thumb.replace('sz=w600','sz=w1600')}" style="width:100%;border-radius:14px">`
+          :`<iframe class="pv" src="${x.preview}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  sheet(`<div class="hd"><h2>${esc(x.name)}</h2><div class="icon" onclick="closeSheet()">✕</div></div>
+    ${pv}
+    <div style="display:grid;gap:10px;margin-top:12px">
+      <a class="btn" href="${x.download}" target="_blank" style="text-align:center;text-decoration:none">⬇ تحميل ${sizeTxt(x.size)}</a>
+      ${st?`<div style="text-align:center">${st==='approve'?'<span class="badge b-ok">تمت الموافقة ✓</span>':'<span class="badge b-ch">مطلوب تعديل</span>'}</div>`:''}
+      <div class="sec">ملاحظات على الملف ده</div>
+      ${ns.length?'<div class="chat">'+ns.map(m=>{const me=(m.author==='admin')===isAdmin();return `<div class="msg ${me?'me':'them'}">${m.type==='approve'?'✅ موافق':m.type==='change'?'✏️ ':''}<span class="tx">${esc(m.text)}</span><span class="meta">${me?'إنت':(m.author==='admin'?'Apex':'العميل')} · ${when(m.at)}</span></div>`}).join('')+'</div>':'<p style="color:var(--mut);font-size:13px">مفيش ملاحظات</p>'}
+      <textarea id="fNote" rows="2" placeholder="${x.kind==='video'?'مثلًا: عند الثانية 0:12 غيّر الكلام…':'اكتب ملاحظتك…'}"></textarea>
+      ${isAdmin()?`<button class="btn ghost" onclick="fileAct('${id}','note')">إرسال ملاحظة</button>`:
+       `<div class="row"><button class="btn ok" onclick="fileAct('${id}','approve')">✓ موافق</button><button class="btn warn" onclick="fileAct('${id}','change')">✏️ محتاج تعديل</button></div>
+        <button class="btn ghost" onclick="fileAct('${id}','note')">إرسال ملاحظة بس</button>`}
+    </div>`)
+}
+async function fileAct(id,type){
+  const x=findFile(id),t=$('fNote').value.trim();
+  if(type!=='approve'&&!t)return toast('اكتب الملاحظة الأول');
+  try{S.data.notes=await call('addNote',S.code,S.clientId,t,id,x.name,type);toast(type==='approve'?'تم إرسال الموافقة ✓':'وصلت الملاحظة ✓');openFile(id);renderClient()}
+  catch(e){toast(errMsg(e))}
+}
+
+/* ---- upload ---- */
+function pickFile(){$('fileIn').value='';$('fileIn').click()}
+async function uploadPicked(inp){
+  const files=[...inp.files];if(!files.length)return;
+  const cat=isAdmin()?(S.tab==='notes'||S.tab==='uploads'?'videos':S.tab):'uploads';
+  for(const f of files){
+    if(f.size>MAX_MB*1048576){toast(`"${f.name}" أكبر من ${MAX_MB} ميجا`);continue}
+    const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(f)});
+    try{S.data=await call('uploadFile',S.code,S.clientId,cat,f.name,f.type,b64);toast('اترفع ✓ '+f.name)}catch(e){toast(errMsg(e))}
+  }
+  if(!isAdmin())S.tab='uploads';
+  renderClient()
+}
+
+/* ---- sheet helpers ---- */
+function sheet(html){$('sheetBox').innerHTML=html;$('sheet').classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeSheet(){$('sheet').classList.add('hidden');$('sheetBox').innerHTML='';document.body.style.overflow=''}
+
+/* ---- start ---- */
+{const c=load('apex_code');if(c){$('login').classList.add('hidden');doLogin(c)}}
 </script>
 </body>
 </html>
